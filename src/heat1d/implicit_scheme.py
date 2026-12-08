@@ -1,3 +1,6 @@
+#  Copyright (c) 2026. Konstantin Klar
+#  All rights reserved.
+
 import numpy as np
 import scipy
 from numpy.typing import NDArray

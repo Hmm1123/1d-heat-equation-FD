@@ -1,3 +1,6 @@
+#  Copyright (c) 2026. Konstantin Klar
+#  All rights reserved.
+
 # The initial functions
 from typing import Callable
 
