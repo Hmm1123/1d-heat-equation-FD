@@ -16,7 +16,7 @@ def scheme_explicit(
         L: float,
         T: float,
         nu: float
-) -> tuple[FloatArray, FloatArray, FloatArray]:
+) -> tuple[FloatArray, FloatArray, FloatArray, float]:
     """
     explicit schema for the 1d heat equation
     :param u0: initial function
@@ -25,7 +25,7 @@ def scheme_explicit(
     :param L: right boundary in space
     :param T: end-time
     :param nu: thermal diffusivity coefficient of the heat-equation
-    :return: tuple(u, x, t) where u is of shape (Nx+1, Nt+1), x of shape (Nx+1), t of shape (Nt+1)
+    :return: tuple(u, x, t, CFL) where u is of shape (Nx+1, Nt+1), x of shape (Nx+1), t of shape (Nt+1), CFL is a float
     """
 
     h = L / Nx
@@ -36,7 +36,7 @@ def scheme_explicit(
 
     u = np.zeros((Nx + 1, Nt + 1))
     # initial state
-    u[:, 0] = u0(x)
+    u[:, 0] = u0(x, L)
     # homogenous dirichlet boundary conditions
     u[0, :] = u[-1, :] = 0
 
@@ -47,4 +47,4 @@ def scheme_explicit(
     for n in range(1, Nt + 1):
         u[1:Nx, n] = A @ u[1:Nx, n - 1]
 
-    return u, x, t
+    return u, x, t, CFL

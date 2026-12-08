@@ -20,4 +20,4 @@ def step_initial_function(x: FloatOrArray, L: float):
 
 
 def sin_initial_function(x: FloatOrArray, L: float):
-    return np.sin(np.pi * x / L) + np.sin(10 * np.pi * x / L)
+    return np.sin(np.pi * x / L)

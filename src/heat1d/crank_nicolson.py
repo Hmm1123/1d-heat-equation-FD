@@ -17,7 +17,7 @@ def scheme_crank_nicolson(
         L: float,
         T: float,
         nu: float,
-) -> tuple[FloatArray, FloatArray, FloatArray]:
+) -> tuple[FloatArray, FloatArray, FloatArray, float]:
     """
     Crank-Nicolson schema
 
@@ -27,7 +27,7 @@ def scheme_crank_nicolson(
     :param L: right boundary in space
     :param T: end-time
     :param nu: thermal diffusivity coefficient of the heat-equation
-    :return: tuple(u, x, t) where u is of shape (Nx+1, Nt+1), x of shape (Nx+1), t of shape (Nt+1)
+    :return: tuple(u, x, t, CFL) where u is of shape (Nx+1, Nt+1), x of shape (Nx+1), t of shape (Nt+1), CFL is a float
     """
 
     h = L / Nx
@@ -36,7 +36,6 @@ def scheme_crank_nicolson(
     t = np.linspace(0, T, Nt + 1)
 
     CFL = nu * dt / h ** 2
-    print(f'CN: CFL {CFL}')
 
     u = np.zeros((Nx + 1, Nt + 1))
     # initial state
@@ -55,4 +54,4 @@ def scheme_crank_nicolson(
     for n in range(1, Nt + 1):
         u[1:Nx, n] = scipy.linalg.lu_solve((lu, piv), B @ u[1:Nx, n - 1])
 
-    return u, x, t
+    return u, x, t, CFL

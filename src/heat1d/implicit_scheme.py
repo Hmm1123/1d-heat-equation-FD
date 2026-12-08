@@ -14,7 +14,7 @@ def scheme_implicit(
         L: float,
         T: float,
         nu: float,
-) -> tuple[FloatArray, FloatArray, FloatArray]:
+) -> tuple[FloatArray, FloatArray, FloatArray, float]:
     """
     implicit scheme of order 2
     :param u0: initial function
@@ -30,6 +30,7 @@ def scheme_implicit(
     dt = T / Nt
     x = np.linspace(0, L, Nx + 1)
     t = np.linspace(0, T, Nt + 1)
+    CFL = nu * dt / h ** 2
 
     u = np.zeros((Nx + 1, Nt + 1))
     # initial state
@@ -48,4 +49,4 @@ def scheme_implicit(
     for n in range(1, Nt + 1):
         u[1:Nx, n] = scipy.linalg.lu_solve((lu, piv), u[1:Nx, n - 1])
 
-    return u, x, t
+    return u, x, t, CFL
